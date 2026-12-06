@@ -7,7 +7,7 @@
 <meta name="description" content="ISEUL — премиальная косметика из Сеула, которой ещё нет в рознице России. Станьте партнёром первой волны: маржа 25–40%, обучение, расчёт дохода на калькуляторе.">
 <meta name="robots" content="noindex, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; font-src https://fonts.gstatic.com; style-src 'sha256-1M1KpCPbhCu0kQNWVBnAU+Mmly8NDZIFH8A8ebpshDg=' https://fonts.googleapis.com; script-src 'sha256-+6tzELAzIbM+gwEji3pgbZHvq5TDTDYguL2e5DB5BPs='; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; font-src https://fonts.gstatic.com; style-src 'sha256-EXwea2GrorIJfyM8kFVZo6GV7iqf8PoDaoiasmagF/0=' https://fonts.googleapis.com; script-src 'sha256-UKOCUOhswZlfdr1Oe7Qsy0cDuGogJuBdpnCqtBcOpsQ='; connect-src 'none'">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://vitaly-sokol911.github.io/kosmetika/">
 
@@ -397,9 +397,10 @@ input[type=range]::-moz-range-track{height:2px;background:rgba(251,248,243,.22)}
 footer{padding:clamp(56px,6vw,84px) 0 32px;border-top:1px solid var(--line)}
 .foot-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:clamp(24px,3vw,44px);margin-bottom:clamp(36px,4vw,56px)}
 .foot-brand p{margin:16px 0 20px;font-size:.92rem;max-width:30em}
-.foot-social{display:flex;gap:10px}
-.foot-social a{width:38px;height:38px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;letter-spacing:.06em;transition:background .25s,color .25s,border-color .25s}
-.foot-social a:hover{background:var(--ink);color:var(--porcelain);border-color:var(--ink)}
+.foot-social{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}
+.foot-tool{min-height:38px;padding:8px 8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:var(--sans);font-size:.72rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.foot-tool:hover,.foot-tool:focus-visible{background:var(--ink);color:var(--porcelain);border-color:var(--ink)}
+.foot-tool:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
 .foot-col h5{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px}
 .foot-col a{display:block;padding:5px 0;font-size:.92rem;transition:color .2s}
 .foot-col button.foot-fake{display:block;width:100%;text-align:left;padding:5px 0;font-size:.92rem;font-family:var(--sans);color:inherit;background:none;border:none;cursor:pointer;transition:color .2s}
@@ -416,6 +417,25 @@ footer{padding:clamp(56px,6vw,84px) 0 32px;border-top:1px solid var(--line)}
 .modal-close i::after{transform:rotate(-45deg)}
 .modal-box h3{margin-bottom:8px;padding-right:24px}
 .modal-sub{font-size:.92rem;margin-bottom:22px}
+.tool-modal[hidden]{display:none}
+.tool-modal .modal-box{max-width:620px}
+.tool-panel[hidden]{display:none}
+.tool-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tool-field{margin-bottom:16px}
+.tool-field label{display:block;margin-bottom:8px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.tool-field select{width:100%;min-height:48px;padding:12px 14px;background:var(--porcelain);border:1px solid var(--line);border-radius:var(--r);font-family:var(--sans);font-size:.95rem;color:var(--ink)}
+.tool-field select:focus{outline:2px solid var(--gold-deep);outline-offset:2px}
+.tool-result{margin:8px 0 18px;padding:16px;border-left:2px solid var(--gold);background:var(--porcelain);font-size:.92rem}
+.tool-result:empty{display:none}
+.tool-result h4{margin-bottom:6px}
+.tool-result p+p{margin-top:8px}
+.tool-note{font-size:.82rem;color:var(--ink-faint);line-height:1.55}
+.kit-items{display:grid;gap:10px;margin:14px 0}
+.kit-item{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);font-size:.9rem;cursor:pointer}
+.kit-item input{margin-top:4px;accent-color:var(--gold-deep)}
+.kit-total{font-weight:700;color:var(--ink);margin:12px 0 6px}
+.tool-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+@media(max-width:600px){.foot-social{flex-wrap:wrap}.tool-fields{grid-template-columns:1fr;gap:0}.tool-modal .modal-box{padding:24px 20px}}
 .modal-fine{font-size:.76rem;color:var(--ink-faint);margin:-6px 0 18px;line-height:1.5}
 .modal-fine a{color:var(--ink);border-bottom:1px solid var(--line-gold)}
 
@@ -1121,10 +1141,10 @@ footer{padding:clamp(56px,6vw,84px) 0 32px;border-top:1px solid var(--line)}
       <div class="foot-brand">
         <a href="#top" class="logo"><i></i>ISEUL</a>
         <p>Премиальная косметика из Сеула. Роса корейской красоты — эксклюзивно через партнёрскую сеть в России.</p>
-        <div class="foot-social">
-          <a href="#form" aria-label="Telegram">TG</a>
-          <a href="#form" aria-label="ВКонтакте">VK</a>
-          <a href="#form" aria-label="YouTube">YT</a>
+        <div class="foot-social" aria-label="Интерактивные разделы ISEUL">
+          <button type="button" class="foot-tool" aria-haspopup="dialog" aria-controls="iseulToolsOverlay" data-iseul-tool="care">Подобрать уход</button>
+          <button type="button" class="foot-tool" aria-haspopup="dialog" aria-controls="iseulToolsOverlay" data-iseul-tool="ingredients">Ингредиенты</button>
+          <button type="button" class="foot-tool" aria-haspopup="dialog" aria-controls="iseulToolsOverlay" data-iseul-tool="kit">Собрать набор</button>
         </div>
       </div>
       <div class="foot-col">
@@ -1143,7 +1163,7 @@ footer{padding:clamp(56px,6vw,84px) 0 32px;border-top:1px solid var(--line)}
       <div class="foot-col">
         <h5>Контакты</h5>
         <button type="button" class="foot-fake" data-modal="email">partners@iseul-beauty.ru</button>
-        <button type="button" class="foot-fake" data-modal="phone">+7 999 123-45-67</button>
+        <button type="button" class="foot-fake" data-modal="phone">8 (999) 257-24-36</button>
         <a href="#form">Оставить заявку</a>
       </div>
     </div>
@@ -1153,6 +1173,36 @@ footer{padding:clamp(56px,6vw,84px) 0 32px;border-top:1px solid var(--line)}
     </div>
   </div>
 </footer>
+
+<div class="modal-overlay tool-modal" id="iseulToolsOverlay" aria-hidden="true" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="iseulToolsTitle" aria-describedby="iseulToolsSub" tabindex="-1">
+    <button type="button" class="modal-close" id="iseulToolsClose" aria-label="Закрыть окно"><i aria-hidden="true"></i></button>
+    <h3 id="iseulToolsTitle"></h3>
+    <p class="modal-sub" id="iseulToolsSub"></p>
+    <section class="tool-panel" id="iseulCarePanel" hidden>
+      <div class="tool-fields">
+        <div class="tool-field"><label for="iseulCareNeed">Что вы ищете?</label><select id="iseulCareNeed"><option value="">Выберите направление</option><option value="Gold Dew Ampoule">Сыворотку</option><option value="Ginseng Renewal Cream">Крем</option><option value="Velvet Cushion SPF50+">Тональное средство с SPF</option><option value="Dew Sleeping Mask">Ночной уход</option><option value="Eye Contour Elixir">Уход за контуром глаз</option><option value="Rice Cleansing Balm">Очищение от макияжа и SPF</option></select></div>
+        <div class="tool-field"><label for="iseulCareFormat">Предпочтительный формат</label><select id="iseulCareFormat"><option value="Любой">Любой</option><option value="Сыворотка">Сыворотка</option><option value="Крем">Крем</option><option value="Кушон">Кушон</option><option value="Ночная маска">Ночная маска</option><option value="Бальзам">Бальзам</option></select></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="iseulCareRecommend">Показать рекомендацию</button>
+      <div class="tool-result" id="iseulCareResult" role="status" aria-live="polite"></div>
+      <p class="tool-note">Подбор опирается на краткие описания продуктов на этой странице и не оценивает тип кожи.</p>
+    </section>
+    <section class="tool-panel" id="iseulIngredientsPanel" hidden>
+      <div class="tool-result"><h4>Что указано в описаниях продуктов</h4>
+        <ul><li>Gold Dew Ampoule — 23K золото и муцин улитки.</li><li>Ginseng Renewal Cream — ферментированный красный женьшень.</li><li>Dew Sleeping Mask — гиалуроновая кислота пяти молекулярных весов.</li><li>Eye Contour Elixir — пептиды и золото.</li><li>Rice Cleansing Balm — рисовые отруби.</li></ul>
+      </div>
+      <p class="tool-note">Это сведения из кратких описаний на сайте, а не полный состав. Полный список ингредиентов следует сверять с упаковкой.</p>
+    </section>
+    <section class="tool-panel" id="iseulKitPanel" hidden>
+      <p>Отметьте товары, которые хотите включить в набор:</p>
+      <div class="kit-items" id="iseulKitItems"></div>
+      <div class="tool-result" id="iseulKitSummary" role="status" aria-live="polite">Пока ничего не выбрано.</div>
+      <p class="tool-note">Сумма складывается из текущих цен карточек. Специальная цена набора на сайте не указана. Выбор не передаётся в форму автоматически — укажите названия товаров в сообщении.</p>
+      <div class="tool-actions"><a class="btn btn-gold" href="#form" id="iseulKitInquiry">Открыть форму связи</a></div>
+    </section>
+  </div>
+</div>
 
 <div class="modal-overlay" id="quickOverlay">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
@@ -1421,9 +1471,68 @@ footer{padding:clamp(56px,6vw,84px) 0 32px;border-top:1px solid var(--line)}
     form.classList.add('form-hidden');
     done.classList.add('on');
     document.getElementById('done-title').textContent = name + ', заявка принята';
-    document.getElementById('done-text').textContent = 'Наставник свяжется с вами в течение рабочего дня. Пишем с номера +7 999 123-45-67 — сохраните его, чтобы не пропустить звонок.';
+    document.getElementById('done-text').textContent = 'Наставник свяжется с вами в течение рабочего дня. Пишем с номера 8 (999) 257-24-36 — сохраните его, чтобы не пропустить звонок.';
     done.focus();
   });
+
+  var toolsOverlay = document.getElementById("iseulToolsOverlay");
+  var toolsDialog = toolsOverlay.querySelector("[role=dialog]");
+  var toolsClose = document.getElementById("iseulToolsClose");
+  var toolsTitle = document.getElementById("iseulToolsTitle");
+  var toolsSub = document.getElementById("iseulToolsSub");
+  var toolsPanels = {
+    care: { panel: document.getElementById("iseulCarePanel"), title: "Подобрать уход", sub: "Выберите направление и удобный формат." },
+    ingredients: { panel: document.getElementById("iseulIngredientsPanel"), title: "Ингредиенты", sub: "Коротко о том, что указано в описаниях линейки." },
+    kit: { panel: document.getElementById("iseulKitPanel"), title: "Собрать набор", sub: "Выберите товары из представленной линейки." }
+  };
+  var toolsTrigger = null;
+  var toolsPreviousOverflow = "";
+  var catalogProducts = Array.prototype.map.call(document.querySelectorAll("#products .prod"), function (card) {
+    var body = card.querySelector(".prod-body"); var paragraphs = body.querySelectorAll("p");
+    return { name: body.querySelector("h3").textContent.trim(), description: paragraphs.length > 1 ? paragraphs[1].textContent.trim() : "", priceText: card.querySelector(".prod-price").textContent.trim() };
+  });
+  var kitItems = document.getElementById("iseulKitItems"); var kitSummary = document.getElementById("iseulKitSummary");
+  var formatByProduct = { "Gold Dew Ampoule": "Сыворотка", "Ginseng Renewal Cream": "Крем", "Velvet Cushion SPF50+": "Кушон", "Dew Sleeping Mask": "Ночная маска", "Eye Contour Elixir": "Сыворотка", "Rice Cleansing Balm": "Бальзам" };
+  var moneyNumber = function (text) { return Number(String(text).replace(/[^0-9]/g, "")); };
+  catalogProducts.forEach(function (product) {
+    var label = document.createElement("label"); label.className = "kit-item";
+    var checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.value = product.name; checkbox.setAttribute("aria-label", product.name + ", " + product.priceText);
+    var text = document.createElement("span"); text.textContent = product.name + " — " + product.priceText; label.appendChild(checkbox); label.appendChild(text); kitItems.appendChild(label);
+  });
+  var updateKitSummary = function () {
+    var selected = Array.prototype.filter.call(kitItems.querySelectorAll("input:checked"), function (input) { return input.checked; }); kitSummary.textContent = "";
+    if (!selected.length) { kitSummary.textContent = "Пока ничего не выбрано."; return; }
+    var title = document.createElement("h4"); title.textContent = "Вы выбрали:"; var list = document.createElement("ul"); var total = 0;
+    selected.forEach(function (input) { var product = catalogProducts.find(function (item) { return item.name === input.value; }); if (!product) { return; } var item = document.createElement("li"); item.textContent = product.name + " — " + product.priceText; list.appendChild(item); total += moneyNumber(product.priceText); });
+    var totalText = document.createElement("p"); totalText.className = "kit-total"; totalText.textContent = "Сумма по ценам карточек: " + total.toLocaleString("ru-RU") + " ₽"; kitSummary.appendChild(title); kitSummary.appendChild(list); kitSummary.appendChild(totalText);
+  };
+  kitItems.addEventListener("change", updateKitSummary);
+  document.getElementById("iseulCareRecommend").addEventListener("click", function () {
+    var need = document.getElementById("iseulCareNeed").value; var format = document.getElementById("iseulCareFormat").value; var result = document.getElementById("iseulCareResult"); result.textContent = "";
+    var product = catalogProducts.find(function (item) { return item.name === need; }); if (!product) { result.textContent = "Сначала выберите направление."; return; }
+    if (format !== "Любой" && formatByProduct[product.name] !== format) { result.textContent = "В выбранном формате на странице нет товара для этого направления. Попробуйте выбрать другой формат."; return; }
+    var heading = document.createElement("h4"); heading.textContent = product.name; var description = document.createElement("p"); description.textContent = product.description; var price = document.createElement("p"); price.textContent = product.priceText; result.appendChild(heading); result.appendChild(description); result.appendChild(price);
+  });
+  var closeTools = function (restoreFocus) {
+    toolsOverlay.classList.remove("on"); toolsOverlay.hidden = true; toolsOverlay.setAttribute("aria-hidden", "true"); document.body.style.overflow = toolsPreviousOverflow;
+    if (restoreFocus !== false && toolsTrigger) { toolsTrigger.focus(); }
+  };
+  var openTools = function (kind, trigger) {
+    var config = toolsPanels[kind]; if (!config) { return; } toolsTrigger = trigger;
+    Object.keys(toolsPanels).forEach(function (key) { toolsPanels[key].panel.hidden = key !== kind; }); toolsTitle.textContent = config.title; toolsSub.textContent = config.sub;
+    toolsOverlay.hidden = false; toolsOverlay.setAttribute("aria-hidden", "false"); toolsOverlay.classList.add("on"); toolsPreviousOverflow = document.body.style.overflow; document.body.style.overflow = "hidden";
+    var firstControl = config.panel.querySelector("select,button,input,a[href]"); (firstControl || toolsDialog).focus();
+  };
+  document.querySelectorAll("[data-iseul-tool]").forEach(function (button) { button.addEventListener("click", function () { openTools(button.getAttribute("data-iseul-tool"), button); }); });
+  toolsClose.addEventListener("click", function () { closeTools(true); });
+  toolsOverlay.addEventListener("click", function (event) { if (event.target === toolsOverlay) { closeTools(true); } });
+  toolsOverlay.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") { closeTools(true); return; } if (event.key !== "Tab") { return; }
+    var focusable = Array.prototype.filter.call(toolsOverlay.querySelectorAll("button:not([disabled]),a[href],select,input"), function (element) { return !element.closest("[hidden]"); });
+    if (!focusable.length) { event.preventDefault(); toolsDialog.focus(); return; } var first = focusable[0]; var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  document.getElementById("iseulKitInquiry").addEventListener("click", function () { closeTools(false); });
 })();
 </script>
 </body>
